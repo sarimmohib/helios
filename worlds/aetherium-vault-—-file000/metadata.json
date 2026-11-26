@@ -1,0 +1,6 @@
+{
+  "name": "Aetherium Vault — FILE000",
+  "description": "An interactive 3D technological vault descending through four distinct ore laboratories toward the FILE000 master cipher and jackpot core.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

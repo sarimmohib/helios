@@ -1,0 +1,8 @@
+{
+  "name": "Remix Orbital Atlas",
+  "description": "Interactive 3D Earth bucket list explorer with destination map views, curated photography, travel conditions, and dark/light themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

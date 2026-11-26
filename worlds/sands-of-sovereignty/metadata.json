@@ -1,0 +1,6 @@
+{
+  "name": "Sands of Sovereignty",
+  "description": "A 3D Three.js Battle Royale across a modern archaeological pyramid complex and shifting desert sands featuring Ottoman, Superhero, Viking, and Ancient Ruler champions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

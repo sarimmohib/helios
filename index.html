@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HAIDER · HELIOS — A Portfolio You Orbit</title>
+<meta name="description" content="The portfolio of Muhammad Haider Abdullah. A solar system you can fly: the sun opens the full portfolio, the beacon docks a 100-game console.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb347'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ffb347' stroke-opacity='.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.min.css">
+<link rel="stylesheet" href="styles.min.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "three/addons/": "./vendor/jsm/"
+  }
+}
+</script>
+<script>
+window.__err = [];
+window.addEventListener('error', e => window.__err.push(String(e.message || e.error)));
+window.addEventListener('unhandledrejection', e => window.__err.push('rejection: ' + String(e.reason)));
+</script>
+</head>
+<body>
+
+<div id="stage" aria-hidden="true"></div>
+<div id="labels"></div>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══ LOADER ══ -->
+<div id="loader">
+  <div class="loader-core">
+    <div class="loader-sun"><span></span></div>
+    <div class="loader-word">IGNITING&nbsp;HELIOS</div>
+    <div class="loader-bar"><i id="loaderFill"></i></div>
+    <div class="loader-step" id="loaderStep">warming the core…</div>
+  </div>
+</div>
+
+<!-- ══ TOP BAR ══ -->
+<header id="topbar">
+  <button class="brand" id="brandBtn" aria-label="Return to system view">
+    <span class="brand-dot"></span>
+    <span class="brand-name">HAIDER<em>·HELIOS</em></span>
+  </button>
+  <nav id="nav" aria-label="System navigation"></nav>
+  <div class="top-actions">
+    <button id="soundBtn" class="icon-btn" aria-pressed="true" aria-label="Mute sound">
+      <svg class="snd-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+      <svg class="snd-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+    </button>
+    <button id="resetBtn" class="ghost-btn">SYSTEM&nbsp;VIEW</button>
+  </div>
+</header>
+
+<!-- ══ MISSION CONSOLE ══ -->
+<aside id="console" aria-label="Mission console — live scene controls">
+  <div class="console-head">
+    <span class="console-title">MISSION&nbsp;CONSOLE</span>
+    <span class="console-live"><i></i>LIVE</span>
+  </div>
+  <div class="console-body">
+    <div class="ctl">
+      <label for="cTime">ORBITAL TIME <output id="oTime">1.00×</output></label>
+      <input type="range" id="cTime" min="0" max="3" step="0.01" value="1">
+    </div>
+    <div class="ctl">
+      <label for="cStars">STAR DENSITY <output id="oStars">2600</output></label>
+      <input type="range" id="cStars" min="400" max="6000" step="50" value="2600">
+    </div>
+    <div class="ctl">
+      <label for="cBloom">BLOOM <output id="oBloom">0.90</output></label>
+      <input type="range" id="cBloom" min="0" max="2.2" step="0.01" value="0.9">
+    </div>
+    <div class="ctl">
+      <label for="cHeat">SOLAR HEAT <output id="oHeat">1.00</output></label>
+      <input type="range" id="cHeat" min="0.4" max="2" step="0.01" value="1">
+    </div>
+    <div class="ctl">
+      <label for="cScale">PLANET MASS <output id="oScale">1.00</output></label>
+      <input type="range" id="cScale" min="0.6" max="1.7" step="0.01" value="1">
+    </div>
+    <div class="ctl">
+      <label for="cDrift">CAMERA DRIFT <output id="oDrift">0.50</output></label>
+      <input type="range" id="cDrift" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <div class="ctl">
+      <label for="cNebula">NEBULA <output id="oNebula">0.55</output></label>
+      <input type="range" id="cNebula" min="0" max="1" step="0.01" value="0.55">
+    </div>
+    <div class="ctl ctl-row">
+      <label for="cQuality">QUALITY</label>
+      <select id="cQuality">
+        <option value="0.75">ECO</option>
+        <option value="1.25" selected>BALANCED</option>
+        <option value="2">ULTRA</option>
+      </select>
+    </div>
+    <div class="ctl-toggles">
+      <button class="toggle on" id="tOrbits" aria-pressed="true">ORBITS</button>
+      <button class="toggle on" id="tLabels" aria-pressed="true">LABELS</button>
+      <button class="toggle on" id="tBelt" aria-pressed="true">BELT</button>
+    </div>
+    <div class="ctl-actions">
+      <button class="action-btn" id="aRandom">RANDOMIZE</button>
+      <button class="action-btn" id="aSnap">SNAPSHOT</button>
+    </div>
+  </div>
+  <div class="console-foot">
+    <span id="fps">— FPS</span>
+    <span id="bodyCount">7 BODIES</span>
+    <span id="clock">T+0.0</span>
+  </div>
+</aside>
+
+<!-- ══ INFO PANEL ══ -->
+<section id="panel" aria-live="polite">
+  <div class="panel-accent" id="panelAccent"></div>
+  <header class="panel-head">
+    <div>
+      <div class="panel-kicker" id="panelKicker"></div>
+      <h2 class="panel-title" id="panelTitle"></h2>
+      <div class="panel-blurb" id="panelBlurb"></div>
+    </div>
+    <button class="panel-close" id="panelClose" aria-label="Close and return to system">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="panel-scroll" id="panelScroll"></div>
+  <footer class="panel-foot">
+    <button class="ghost-btn" id="panelBack">⟵ &nbsp;RETURN TO SYSTEM</button>
+    <span class="panel-coord" id="panelCoord"></span>
+  </footer>
+</section>
+
+<!-- ══ PORTAL (live page blooming out of a body) ══ -->
+<div id="portal" aria-hidden="true">
+  <iframe id="portalFrame" title="Haider page"></iframe>
+</div>
+<div id="portalRim" aria-hidden="true"></div>
+<button id="portalExit" aria-label="Return to the solar system">
+  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/></svg>
+  <span>RETURN&nbsp;TO&nbsp;HELIOS</span>
+</button>
+
+<!-- ══ HINTS / TOAST ══ -->
+<div id="hints">
+  <span><b>DRAG</b> orbit</span><i>·</i>
+  <span><b>SCROLL</b> zoom</span><i>·</i>
+  <span><b>CLICK</b> a world</span>
+</div>
+<div id="toast" role="status"></div>
+
+<!-- ══ WEBGL FALLBACK ══ -->
+<div id="fallback" hidden>
+  <div class="fallback-card">
+    <h1>SARIM — Creative Developer</h1>
+    <p>This portfolio is a 3D solar system and needs WebGL, which your browser declined to provide. The worlds still exist — here is the flat map.</p>
+    <div id="fallbackContent"></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.min.js"></script>
+</body>
+</html>

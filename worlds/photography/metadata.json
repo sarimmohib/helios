@@ -1,0 +1,6 @@
+{
+  "name": "Nocturne — Atmospheric Photography & Visual Craft",
+  "description": "An interactive, cursor- and scroll-reactive photography skills showcase featuring 22 atmospheric, lunar, storm-front, and twilight studies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

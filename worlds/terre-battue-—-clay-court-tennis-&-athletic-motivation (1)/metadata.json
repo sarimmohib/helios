@@ -1,0 +1,6 @@
+{
+  "name": "Terre Battue — Clay Court Tennis & Athletic Motivation",
+  "description": "A red clay tennis and athletic motivation showcase featuring Babolat court setup, legendary athlete mindset slides, and interactive multi-sport skill and attraction radar charts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
