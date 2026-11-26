@@ -72,7 +72,7 @@ export const SYSTEM = {
     {
       id: 'terre', name: 'TERRE', section: 'Clay Court', hue: '#e86a3e',
       radius: 1.5, orbit: 50, speed: 0.052, incl: -0.09, type: 'rocky',
-      portal: './worlds/terre-battue-—-clay-court-tennis-&-athletic-motivation (1)/dist/', portalAccent: '#e6f02a', music: './audio/terre-way-down-we-go.mp3',
+      portal: './worlds/terre/dist/', portalAccent: '#e6f02a', music: './audio/terre-way-down-we-go.mp3',
       blurb: 'A red-clay world of tennis and athletic fire. Babolat court setup, legendary mindset slides, and multi-sport skill radar charts.',
       content: { type: 'world' }
     },
