@@ -2,7 +2,7 @@
 
 A 3D solar-system portfolio built by **Muhammad Haider Abdullah** ([@mhaiderabdullah0-eng](https://github.com/mhaiderabdullah0-eng)) — the main creator. Contributions by **Sarim Mohib** ([@sarimmohib](https://github.com/sarimmohib)).
 
-This repository is the static, GitHub-Pages-ready build. There is no build step required to deploy: the served files (HTML, CSS, minified JS, vendor libs and world builds) are already committed.
+This repository is the static, GitHub-Pages-ready build. There's no build step needed to deploy: the served files (HTML, CSS, minified JS, vendor libs and world builds) are already committed.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ Then open http://localhost:8123. `server.mjs` is only for local development; Git
 - `audio/` — per-star music beds and the system bed.
 - `WORLDS.md` — world/source mapping, music assignments and maintenance notes.
 
-Portals use relative paths so the site works both at the domain root and at a project Pages path like `https://sarimmohib.github.io/helios/`.
+Portals use relative paths, so the site works both at the domain root and at a project Pages path like `https://sarimmohib.github.io/helios/`.
 
 ## Handing over
 
@@ -28,5 +28,5 @@ The main creator, @mhaiderabdullah0-eng, has write access and can take over dire
 
 ## Notes
 
-- Images are hosted in the companion repository `helios-assets` and referenced by URL, keeping this repo light.
-- Portal pages are prefetched one at a time when the browser is idle, so clicking a world feels faster.
+- Images are hosted in the companion repository `helios-assets` and referenced by URL, which keeps this repo light.
+- Portal pages are prefetched one at a time while the browser is idle, so clicking a world feels faster.
